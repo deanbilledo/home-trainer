@@ -14,7 +14,7 @@ jobs:
       - run: npx capacitor-assets generate --android --iconBackgroundColor "#0f6e61" --splashBackgroundColor "#0f6e61"
       - run: npx cap sync android
       - run: sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
-      - run: chmod +x gradlew && ./gradlew assembleDebug bundleRelease
+      - run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease
         working-directory: android
       - name: Sign the Play bundle (only if secrets are set)
         env:
@@ -24,9 +24,11 @@ jobs:
           [ -z "$KEYSTORE_BASE64" ] && exit 0
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KEYSTORE_PASSWORD" -signedjar home-trainer.aab android/app/build/outputs/bundle/release/app-release.aab upload
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" sign --ks "$RUNNER_TEMP/upload.jks" --ks-key-alias upload --ks-pass env:KEYSTORE_PASSWORD --out HomeTrainer.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
       - uses: actions/upload-artifact@v4
         with:
           name: home-trainer
           path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
+            HomeTrainer.apk
             home-trainer.aab
