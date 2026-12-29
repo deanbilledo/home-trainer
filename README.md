@@ -5,10 +5,14 @@ A free, offline, no-equipment workout app for Android. No account, no ads.
 Three levels and a custom workout
 Animated figures for exercises, warm-up and cool-down
 Set and rest timers, streaks, badges and history
-Install
-Open the latest release on your Android phone or tablet.
-Download HomeTrainer.apk and open it.
-Allow your browser to install apps when Android asks.
+
+## Install
+
+**[Install Home Trainer here](https://github.com/deanbilledo/home-trainer/releases/tag/v1.0)**
+
+1. Open the link on your Android phone or tablet.
+2. Under **Assets** at the bottom of the release page, press **HomeTrainer.apk** to download it.
+3. Open the downloaded APK and allow installation from your browser if Android asks.
 
 Android's developer verification is rolling out from 2027, so some devices may ask for extra steps.
 
