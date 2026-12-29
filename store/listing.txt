@@ -1,0 +1,11 @@
+App name: Home Trainer
+Short description (max 80): No-equipment home workouts with timers and streaks. Works offline.
+Full description:
+Home Trainer guides you through bodyweight workouts at home.
+- Three levels and your own custom workout
+- Animated figures for exercises, warm-up and cool-down
+- Set and rest timers with sound cues
+- Streaks, badges, history and calendar
+- Works without internet. No account and no ads.
+Stop if you feel pain. Ask a health professional before starting if you have a health condition.
+Category: Health & Fitness
